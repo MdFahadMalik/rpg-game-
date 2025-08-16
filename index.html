@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete RPG Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏰 Complete RPG Adventure 🗡️</h1>
+            <div id="player-info" class="player-info hidden">
+                <div class="stat-group">
+                    <span id="player-name">Hero</span> - Level <span id="player-level">1</span>
+                </div>
+                <div class="stat-group">
+                    <div class="health-bar">
+                        <div class="bar">
+                            <div id="health-fill" class="fill health"></div>
+                        </div>
+                        <span id="health-text">100/100 HP</span>
+                    </div>
+                    <div class="mana-bar">
+                        <div class="bar">
+                            <div id="mana-fill" class="fill mana"></div>
+                        </div>
+                        <span id="mana-text">50/50 MP</span>
+                    </div>
+                </div>
+                <div class="stat-group">
+                    Gold: <span id="player-gold">50</span> | 
+                    Attack: <span id="player-attack">15</span> | 
+                    Defense: <span id="player-defense">5</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div id="game-screen" class="screen">
+                <div id="welcome-screen" class="welcome-screen">
+                    <h2>Welcome, brave adventurer!</h2>
+                    <p>Enter your name to begin your epic journey:</p>
+                    <input type="text" id="character-name" placeholder="Enter your hero's name" maxlength="20">
+                    <button onclick="startGame()">Begin Adventure</button>
+                    
+                </div>
+
+                <div id="main-menu" class="main-menu hidden">
+                    <div class="menu-grid">
+                        <button onclick="showStats()">📊 View Stats</button>
+                        <button onclick="showInventory()">🎒 Inventory</button>
+                        <button onclick="showSpells()">✨ Spells</button>
+                        <button onclick="explore()">🗺️ Explore</button>
+                        <button onclick="rest()">😴 Rest</button>
+                        <button onclick="showShop()">🏪 Shop</button>
+                        <button onclick="enterDungeon()">🏰 Enter Dungeon</button>
+                        <button onclick="showSaveLoad()">💾 Save/Load</button>
+                    </div>
+                    <div class="dungeon-info">
+                        Current Dungeon Level: <span id="dungeon-level">1</span>
+                    </div>
+                </div>
+
+                <div id="content-area" class="content-area hidden">
+                    <div id="content-header">
+                        <h3 id="content-title">Title</h3>
+                        <button onclick="backToMenu()" class="back-btn">← Back to Menu</button>
+                    </div>
+                    <div id="content-body"></div>
+                </div>
+
+                <div id="combat-screen" class="combat-screen hidden">
+                    <div class="combat-header">
+                        <h3>⚔️ Combat</h3>
+                        <button onclick="backToMenu()" class="back-btn">← Back to Menu</button>
+                    </div>
+                    <div class="combat-area">
+                        <div class="enemy-info">
+                            <h4 id="enemy-name">Enemy</h4>
+                            <div class="enemy-health-bar">
+                                <div class="bar">
+                                    <div id="enemy-health-fill" class="fill enemy-health"></div>
+                                </div>
+                                <span id="enemy-health-text">0/0 HP</span>
+                            </div>
+                            <p id="enemy-stats">Attack: 0</p>
+                        </div>
+                        <div class="combat-actions">
+                            <button onclick="playerAttack()">⚔️ Attack</button>
+                            <button onclick="showCombatSpells()">✨ Cast Spell</button>
+                            <button onclick="showCombatItems()">🧪 Use Item</button>
+                            <button onclick="tryFlee()">🏃 Flee</button>
+                        </div>
+                        <div id="spell-selection" class="spell-selection hidden"></div>
+                        <div id="item-selection" class="item-selection hidden"></div>
+                    </div>
+                    <div id="combat-log" class="combat-log"></div>
+                </div>
+            </div>
+        </main>
+
+        <div id="message-popup" class="message-popup hidden">
+            <div class="popup-content">
+                <h4 id="popup-title">Message</h4>
+                <p id="popup-message">Text</p>
+                <button onclick="closePopup()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

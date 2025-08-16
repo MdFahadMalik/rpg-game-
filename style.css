@@ -1,0 +1,243 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+    --primary-bg: #1a1a2e;
+    --secondary-bg: #16213e;
+    --accent-color: #0f3460;
+    --text-color: #e94560;
+    --light-text: #f0f0f0;
+    --health-color: #28a745;
+    --mana-color: #007bff;
+    --enemy-health: #dc3545;
+    --gold-color: #ffc107;
+    --border-color: #e94560;
+}
+
+body {
+    font-family: 'VT323', monospace;
+    background-color: var(--primary-bg);
+    color: var(--light-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    background-color: var(--secondary-bg);
+    border: 3px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+header h1 {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px var(--accent-color);
+}
+
+.player-info {
+    background-color: var(--accent-color);
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.bar {
+    width: 120px;
+    height: 15px;
+    background-color: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--light-text);
+}
+
+.fill {
+    height: 100%;
+    transition: width 0.3s ease-in-out;
+}
+
+.health { background-color: var(--health-color); }
+.mana { background-color: var(--mana-color); }
+.enemy-health { background-color: var(--enemy-health); }
+
+#player-name { font-weight: bold; color: var(--text-color); }
+#player-gold { color: var(--gold-color); }
+
+.screen {
+    background-color: var(--accent-color);
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.welcome-screen, .combat-header, .content-header {
+    text-align: center;
+}
+
+h2, h3, h4 {
+    color: var(--text-color);
+}
+
+input[type="text"] {
+    padding: 10px;
+    border: 2px solid var(--border-color);
+    background-color: var(--primary-bg);
+    color: var(--light-text);
+    border-radius: 5px;
+    width: 70%;
+    margin-right: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+button {
+    font-family: 'Press Start 2P', cursive;
+    background-color: var(--text-color);
+    color: var(--primary-bg);
+    border: none;
+    padding: 12px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    font-size: 0.8rem;
+    text-shadow: 1px 1px #000;
+}
+
+button:hover {
+    background-color: #ff6384;
+    transform: translateY(-2px);
+}
+
+.main-menu .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.main-menu .menu-grid button {
+    width: 100%;
+    height: 60px;
+}
+
+.dungeon-info {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: var(--text-color);
+}
+
+.content-area, .combat-screen {
+    position: relative;
+}
+
+.back-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 5px 10px;
+    font-size: 0.7rem;
+}
+
+#content-body {
+    padding-top: 20px;
+    line-height: 1.6;
+}
+
+#content-body ul {
+    list-style: "🗡️ ";
+    padding-left: 20px;
+}
+
+.combat-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.enemy-info {
+    text-align: center;
+    background-color: var(--secondary-bg);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.enemy-health-bar .bar {
+    width: 80%;
+    margin: 10px auto;
+}
+
+.combat-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.spell-selection, .item-selection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.combat-log {
+    margin-top: 20px;
+    height: 100px;
+    background-color: var(--primary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 10px;
+    overflow-y: auto;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.message-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background-color: var(--secondary-bg);
+    padding: 30px;
+    border: 2px solid var(--text-color);
+    border-radius: 10px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}
+
+.hidden {
+    display: none !important;
+}
+
